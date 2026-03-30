@@ -72,4 +72,14 @@ export const api = {
   // Post-Mortem
   generatePostMortem: (runId: number) =>
     request<{ markdown: string }>(`/strategy-runs/${runId}/postmortem`, { method: 'POST' }),
+
+  // PDF Export
+  exportPdf: async (runId: number): Promise<Blob> => {
+    const response = await fetch(`${BASE_URL}/strategy-runs/${runId}/export-pdf`);
+    if (!response.ok) {
+      const error = await response.json().catch(() => ({ message: response.statusText }));
+      throw new Error(error.message || 'PDF export failed');
+    }
+    return response.blob();
+  },
 };

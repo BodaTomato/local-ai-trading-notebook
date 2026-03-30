@@ -1,8 +1,35 @@
-# Local AI Trading Notebook
+# 📊 Local AI Trading Notebook
 
 > A local-first web app for paper trade logging, AI-powered analysis, and performance visualization.
 
-**Disclaimer**: This tool is for educational paper trading analysis only. It does not place real orders and is not financial advice. Not suitable for live trading.
+**⚠️ Disclaimer**: This tool is for educational paper trading analysis only. It does not place real orders and is not financial advice. Not suitable for live trading.
+
+## Screenshots
+
+### Dashboard
+Manage all your strategy runs, start from experiment templates, and track performance at a glance.
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Strategy Detail — Equity Curve & Statistics
+Interactive equity curve with cumulative PnL, alongside a comprehensive statistics panel.
+
+![Strategy Detail](docs/screenshots/strategy-detail.png)
+
+### Trade Log
+Full trade history with PnL computation, side indicators, tags, CSV import, and filtering.
+
+![Trade Log](docs/screenshots/trades-table.png)
+
+### Risk & Emotion Diary
+Track discipline scores and emotions alongside your trading activity.
+
+![Diary](docs/screenshots/diary.png)
+
+### Dark Mode
+Full dark mode support across all pages.
+
+![Dark Mode](docs/screenshots/dashboard-dark.png)
 
 ## Features
 
@@ -18,6 +45,7 @@
 - **Post-Mortem Generator** - Generate comprehensive Markdown reports with one click
 - **Dark Mode** - Full dark mode support, persisted in localStorage
 - **CSV Import** - Import trades from CSV files with preview and sample template download
+- **Export to PDF** - Generate professional PDF reports of strategy runs with stats, trades, commentary, and diary
 - **Docker Support** - Single command deployment with Docker Compose
 
 ## Quick Start
@@ -124,7 +152,7 @@ cd frontend && npm test
 
 - [ ] Real-time WebSocket price streaming
 - [ ] Multiple portfolio support
-- [ ] Export to PDF reports
+- [x] Export to PDF reports
 - [ ] Backtesting integration
 - [ ] Mobile app (React Native)
 - [ ] Social sharing of anonymized strategy results

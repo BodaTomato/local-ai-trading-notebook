@@ -13,6 +13,7 @@ import aiCommentaryRouter from './routes/aiCommentary';
 import diaryRouter from './routes/diary';
 import marketDataRouter from './routes/marketData';
 import templatesRouter from './routes/templates';
+import pdfExportRouter from './routes/pdfExport';
 
 const app = express();
 const PORT = parseInt(process.env.PORT || '3001', 10);
@@ -32,6 +33,7 @@ app.use('/api/strategy-runs', aiCommentaryRouter);
 app.use('/api', diaryRouter);
 app.use('/api/market-data', marketDataRouter);
 app.use('/api/templates', templatesRouter);
+app.use('/api/strategy-runs', pdfExportRouter);
 
 // Serve frontend in production
 if (process.env.NODE_ENV === 'production') {

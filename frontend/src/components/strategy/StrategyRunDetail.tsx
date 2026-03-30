@@ -20,7 +20,7 @@ import { CsvImport } from '@/components/common/CsvImport';
 import { PostMortem } from '@/components/common/PostMortem';
 import { StrategyRunForm } from './StrategyRunForm';
 import { api } from '@/api/client';
-import { ArrowLeft, Plus, Edit, Trash2, Upload } from 'lucide-react';
+import { ArrowLeft, Plus, Edit, Trash2, Upload, FileDown } from 'lucide-react';
 
 export function StrategyRunDetail() {
   const { id } = useParams<{ id: string }>();
@@ -39,6 +39,7 @@ export function StrategyRunDetail() {
   const [showDiaryForm, setShowDiaryForm] = useState(false);
   const [showCsvImport, setShowCsvImport] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [exportingPdf, setExportingPdf] = useState(false);
 
   if (runLoading) return <div className="text-center py-8">Loading...</div>;
   if (!run) return <div className="text-center py-8">Strategy run not found</div>;
@@ -85,6 +86,25 @@ export function StrategyRunDetail() {
     refetchTrades();
   };
 
+  const handleExportPdf = async () => {
+    setExportingPdf(true);
+    try {
+      const blob = await api.exportPdf(runId);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${run.name.replace(/[^a-zA-Z0-9_-]/g, '_')}_report.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error('PDF export failed:', err);
+    } finally {
+      setExportingPdf(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -112,6 +132,9 @@ export function StrategyRunDetail() {
           )}
         </div>
         <div className="flex gap-2">
+          <Button variant="outline" size="sm" onClick={handleExportPdf} disabled={exportingPdf}>
+            <FileDown className="h-4 w-4 mr-1" /> {exportingPdf ? 'Exporting...' : 'Export PDF'}
+          </Button>
           <Button variant="outline" size="sm" onClick={() => setShowEditForm(true)}>
             <Edit className="h-4 w-4 mr-1" /> Edit
           </Button>
